@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Update Application</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container mt-5">
+    <div class="card shadow border-0 mx-auto" style="max-width: 500px;">
+        <div class="card-header bg-primary text-white"><h5>Update Application</h5></div>
+        <div class="card-body">
+            <form th:action="@{/saveJob}" th:object="${job}" method="POST">
+
+                <input type="hidden" th:field="*{id}">
+
+                <div class="mb-3">
+                    <label class="form-label">Company Name</label>
+                    <input type="text" th:field="*{companyName}" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Job Title</label>
+                    <input type="text" th:field="*{jobTitle}" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Status</label>
+                    <select th:field="*{status}" class="form-select">
+                        <option value="Applied">Applied</option>
+                        <option value="Interviewing">Interviewing</option>
+                        <option value="Offer">Offer</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Update Job</button>
+                <a th:href="@{/}" class="btn btn-link w-100 mt-2 text-secondary">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>
